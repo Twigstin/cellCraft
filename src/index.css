@@ -1,0 +1,508 @@
+* {
+  box-sizing: border-box;
+}
+
+
+@font-face {
+  font-family: 'inter';
+  src: url('./assets/Fonts/inter-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'montserrat-bold';
+  src: url('./assets/Fonts/Montserrat-Bold.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'montserrat-regular';
+  src: url('./assets/Fonts/Montserrat-SemiBold.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.bold {
+  font-family: 'montserrat-bold', sans-serif;
+}
+
+.light-bold {
+  font-family: 'montserrat-regular', sans-serif;
+}
+
+body {
+  font-family: 'inter', sans-serif;
+  background-color: rgb(250, 250, 250);
+}
+
+h1 {
+  text-align: center;
+}
+
+.top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  text-align: center;
+  background-color: #fff;
+  padding: 20px;
+  border-bottom: 1px solid rgb(200, 200, 200);
+}
+
+.action-ctn {
+  margin: auto;
+  width: 100%;
+}
+
+.action-ctn > p {
+  font-size: 20px;
+}
+
+.import-ctn {
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 10px;
+  padding: 50px;
+  text-align: center;
+  color: rgb(150, 150, 150);
+  cursor: pointer;
+}
+
+
+
+.import-plus-button {
+  font-size: 50px;
+  margin: 10px;
+  font-weight: bold;
+}
+
+.root-div {
+  width: 100%;
+}
+
+.main-ctn {
+  width: 100%;
+}
+
+.main-ctn > div {
+  max-width: 1100px;
+  margin: auto;
+  padding-top: 80px;
+}
+
+.brand-name {
+  font-size: 20px;
+}
+
+.file-import-input {
+  display: none;
+}
+
+.main-action-ctn {
+  width: 100%;
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.08);
+  background-color: #fff;
+}
+
+button {
+  transition: transform 0.13s ease;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.96);
+  border: none;
+  background-color: transparent;
+  outline: none;
+}
+
+button:hover {
+  cursor: pointer;
+}
+
+.manual-add-form {
+  width: 100%;
+  border: 1px solid rgb(200, 200, 200);
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.form-input-fields {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.manual-add-form > :last-child {
+  text-align: center;
+  max-width: 300px;
+  padding: 10px;
+  background-color: #111;
+  border-radius: 10px;
+  margin: auto;
+  margin-top: 20px;
+}
+
+.manual-add-form > :last-child > button {
+  background-color: transparent;
+  border: none;
+  color: #fff;
+  font-size: 1rem;  
+  width: 100%;
+  font-family: 'inter', sans-serif;
+}
+
+input {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgb(200, 200, 200)
+}
+
+.form-input-fields > input {
+  width: 300px;
+  padding: 10px;
+  font-size: 1rem;
+  font-family: 'inter', sans-serif;
+}
+
+@media (max-width: 1043px) {
+  .manual-add-form > :first-child > input {
+    width: 100%;
+  }
+
+  .manual-add-form > :last-child {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+.open-add-modal-btn {
+  border: none;
+  color: #fff;
+  background-color: transparent;  
+}
+
+.open-add-modal-btn-ctn {
+  background-color: #111;
+  padding: 8px;
+  border-radius: 10px;
+  text-align: center;
+  margin: auto;
+  max-width: 120px;
+}
+
+.list-display-ctn {
+  background-color: #fff;
+  padding: 20px;
+  border: 1px solid rgb(200, 200, 200);
+  border-radius: 10px;
+  margin-top: 20px;
+  box-shadow: 0px 2px 12px rgba(0, 0, 0, 0.08);
+  width: 100%;
+}
+
+.list-display-ctn > p {
+  text-align: center;
+  font-size: 17px;
+}
+
+.list-display-ctn > hr {
+  width: 100%;
+  border: none;
+  height: 1px;
+  background-color: rgb(200, 200, 200);
+}
+
+.list-empty-state-ctn {
+  text-align: center;
+  padding: 20px;
+  width: 100%;
+}
+
+.list-empty-state-ctn > :first-child {
+  color: #111;
+}
+
+.list-empty-state-ctn > :last-child {
+  color: rgb(200, 200, 200)
+}
+
+.list-search-ctn > input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: 'inter', sans-serif;
+}
+
+
+
+
+
+
+.or-divider {
+  display: flex;
+  align-items: center;
+  width: 90%;
+  margin: 1.5rem auto;
+  color: #666;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.or-divider::before,
+.or-divider::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid #ccc;
+}
+
+.or-divider::before {
+  margin-right: 12px;
+}
+
+.or-divider::after {
+  margin-left: 12px;
+}
+
+
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.spinner {
+  display: inline-block;
+  border: 2px solid #e5e5e5;
+  border-top-color: #111;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+.student-row-wrapper-edit {
+  border-bottom: 1px solid #f5f5f5;
+}
+
+.student-row-wrapper-edit:last-child {
+  border-bottom: none;
+}
+
+.student-edit-form {
+  padding: 12px 0;
+}
+
+.form-error {
+  font-size: 13px;
+  color: #c0392b;
+  background: #fdf0ef;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.form-input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #111;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input-search {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #111;
+  background: #fff;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: #111;
+}
+
+.student-edit-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: #111;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 15px;
+  font-size: 14px;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #333;
+}
+
+@media (max-width: 1025px) {
+  .student-row {
+  grid-template-columns: 40px 1fr !important;
+  grid-template-rows: auto auto;
+}
+
+.student-row {
+  grid-template-columns: 40px 1fr;
+  grid-template-rows: auto auto;
+  align-items: start;
+}
+
+.student-info {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.desktop-only {
+  display: none !important;
+}
+
+.student-row-actions {
+  grid-column: 2;
+  grid-row: 2;
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+  width: 100%;
+}
+
+.student-row-actions .btn-edit-student,
+.student-row-actions .btn-danger {
+  flex: 1;
+  text-align: center;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.remove-btn {
+  flex: 1;
+}
+}
+
+.remove-btn {
+  justify-self: end;
+}
+
+.student-row-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  justify-self: end;
+}
+
+.student-row {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid #f5f5f5;
+  align-items: center;
+}
+
+.student-row {
+  display: grid;
+  grid-template-columns: 40px 1fr auto;
+  padding: 12px 0;
+  border-bottom: 1px solid #f5f5f5;
+  align-items: center;
+  gap: 8px;
+}
+
+.student-row {
+  grid-template-columns: 40px 1fr 1fr auto;
+}
+
+.student-serial {
+  font-size: 13px;
+  color: #999;
+}
+
+.student-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.student-name {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.student-reg-num {
+  font-size: 12px;
+  color: #888;
+}
+
+.desktop-only {
+  display: block;
+  font-size: 13px;
+  color: #666;
+}
+
+.btn-edit-student {
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: #555;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-edit-student:hover {
+  background: #f5f5f5;
+  border-color: #bbb;
+  color: #111;
+}
+
+.btn-danger {
+  background: #c0392b;
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: none;
+  cursor: pointer;
+}
+
+.top-list-action-input {
+  display: flex;
+  gap: 10px;
+}
+
+
+.my-remove-btn {
+  margin-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.my-remove-btn > button {
+  border: none;
+  border-radius: 10px;
+  background-color: #c0392b;
+  color: #fff;
+  padding: 10px;
+  
+}
