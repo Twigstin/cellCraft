@@ -1,6 +1,5 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import { getAllStudents, addNewStudent, deleteStudent, updateStudentData, clearAllStudents, type Student, bulkAddStudents } from './api/index.ts';
-import Spinner from './components/Spinner.tsx';
 import * as XLSX from 'xlsx'
 import './App.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -27,12 +26,12 @@ const cleanSerial = (val: string | null | undefined): string | null => {
   return str
 }
 
-const isValidSerial = (serial: string) => {
+const isValidSerial = (serial: string | null | undefined): boolean => {
   if (!serial || serial.toString().trim() === '') return true // absent is fine
   return /^\d+$/.test(serial.toString().trim())
 }
 
-const isValidRegNumber = (reg: string) => {
+const isValidRegNumber = (reg: string | null | undefined): boolean => {
   if (!reg || reg.toString().trim() === '' || reg === '-') return false
   const val = reg.toString().trim()
   const futoPattern = /^\d{10,12}$/
@@ -106,7 +105,7 @@ const isValidRegNumber = (reg: string) => {
       //create object for each students and assign their various values per loop
       const student: Student = {
         id: crypto.randomUUID(),
-        serial_number: serialNumberValid ? serialNumber : '',
+        serial_number: serialNumberValid ? (serialNumber ?? '') : '',
         name: name,
         reg_number: regNumberValid ? regNumber : '',
         _issues: [
@@ -134,7 +133,7 @@ function App() {
   const [sn, setSn] = useState('')
   const [name, setName] = useState('')
   const [regNumber, setRegNumber] = useState('')
-  const [editingStudentId, setEditingStudentId] = useState(null)
+  const [editingStudentId, setEditingStudentId] = useState<string | null>(null)
   const [editName, setEditName] = useState('')
   const [editError, setEditError] = useState('')
   const [editReg, setEditReg] = useState('')
@@ -145,7 +144,7 @@ function App() {
 
 
   const handleFileImport = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files[0]
+    const file = e.target.files?.[0]
     if(!file) return
     processFile(file)
   }
@@ -208,10 +207,10 @@ function App() {
     const reader = new FileReader()
 
     reader.onload = (e) => {
-      const data = new Uint8Array(e.target?.result)
+      const data = new Uint8Array(e.target?.result as ArrayBuffer)
       const workbook = XLSX.read(data, { type: 'array' })
       const sheet = workbook.Sheets[workbook.SheetNames[0]]
-      const rows = XLSX.utils.sheet_to_json(sheet, { header: 1 })
+      const rows = XLSX.utils.sheet_to_json<string[]>(sheet, { header: 1 })
 
       if (rows.length < 2) {
         setErrorMsg('File appears to be empty')
@@ -303,11 +302,6 @@ function App() {
   }
 
   const handleAddStudent = () => {
-
-    if (!name && !regNumber) {
-      setErrorMsg("Please enter name and Reg number")
-      return
-    }
     if (!name) {
       setErrorMsg("Please enter name")
       return
