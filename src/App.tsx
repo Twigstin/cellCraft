@@ -1,9 +1,11 @@
 import { useState, useRef } from 'react'
 import { getAllStudents, addNewStudent, deleteStudent, updateStudentData, clearAllStudents, type Student, bulkAddStudents } from './api/index.ts';
-import * as XLSX from 'xlsx'
+//import * as XLSX from 'xlsx'
 import './App.css'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faFile, faPenToSquare, faTrashCan } from '@fortawesome/free-regular-svg-icons';
+import { faDownload, faXmark } from '@fortawesome/free-solid-svg-icons'
+import * as XLSX from 'xlsx-js-style'
 
 //create functions to check for clean valid data (name, reg number, and serial number)
   const cleanValue = (val: string | null | undefined): string => {
@@ -147,6 +149,67 @@ function App() {
     const file = e.target.files?.[0]
     if(!file) return
     processFile(file)
+  }
+
+  const handleExport = () => {
+    //check early to confirm whether filtered students is empty or not
+    if (filteredStudents.length <= 0) return
+
+    //get all student rows
+    const dataRowsArr = filteredStudents.map(student => [
+      student.serial_number || '-',
+      student.name, student.reg_number || '-'
+    ])
+    //create header row
+    const headerRow = ['S/N', 'Name', 'Reg Number']
+
+    //prepend and construct all rows
+    const allRows = [headerRow, ...dataRowsArr]
+    
+
+    //convert to worksheet
+    const worksheet = XLSX.utils.aoa_to_sheet(allRows)
+
+    //set column width
+    worksheet['!cols'] = [{ wch: 6 }, { wch: 35 }, { wch: 20 }]
+
+    //style columns
+      //style header row
+    for (let c = 0; c < 3; c++) {
+      const cellRef = XLSX.utils.encode_cell({ r: 0, c })
+      worksheet[cellRef].s = {
+        font: { bold: true, color: { rgb: 'FFFFFF' } },
+        fill: { patternType: 'solid', fgColor: { rgb: '111111' } },
+        alignment: { horizontal: 'center', vertical: 'center' },
+        border: {
+          top: { style: 'thin', color: { rgb: '00000' } },
+          bottom: { style: 'thin', color: { rgb: '00000' } },
+          left: { style: 'thin', color: { rgb: '00000' } },
+          right: { style: 'thin', color: { rgb: '00000' } }
+        }
+      }
+    }
+
+      //style data rows
+    for (let r = 1; r < dataRowsArr.length; r++) {
+      for (let c = 0; c < 3; c++) {
+        const cellRef = XLSX.utils.encode_cell({ r, c })
+        worksheet[cellRef].s = {
+          border: {
+        top: { style: 'thin', color: { rgb: '000000' } },
+        bottom: { style: 'thin', color: { rgb: '000000' } },
+        left: { style: 'thin', color: { rgb: '000000' } },
+        right: { style: 'thin', color: { rgb: '000000' } }
+      },
+      alignment: { horizontal: c === 0 ? 'center' : 'left', vertical: 'center' }
+        }
+      }
+    }
+
+    //write file into user device
+    const workbook = XLSX.utils.book_new()
+    XLSX.utils.book_append_sheet(workbook, worksheet, 'Students')
+    XLSX.writeFile(workbook, 'student-list.xlsx')
   }
 
   const filteredStudents = students.filter(s =>
@@ -414,8 +477,10 @@ function App() {
           </div>
           {students.length > 0 && (
             <div className='my-remove-btn'>
-            <div> </div>
-            <button onClick={handleClearAllBtn}>Clear all</button>
+            <div className='export-btn'>
+              <button onClick={handleExport}><FontAwesomeIcon icon={faDownload}/> Export All ({filteredStudents.length})</button>
+            </div>
+            <button onClick={handleClearAllBtn}><FontAwesomeIcon icon={faXmark} /> Clear all</button>
           </div>
           )}
           {!(students.length > 0)

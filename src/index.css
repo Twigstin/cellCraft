@@ -493,7 +493,8 @@ input {
 
 
 .my-remove-btn {
-  margin-top: 10px;
+  margin-top: 15px;
+  margin-bottom: 15px;
   display: flex;
   justify-content: space-between;
 }
@@ -505,4 +506,12 @@ input {
   color: #fff;
   padding: 10px;
   
+}
+
+.export-btn > button{
+  border: none;
+  color: #fff;
+  background-color: black;
+  border-radius: 10px;
+  padding: 10px;
 }
